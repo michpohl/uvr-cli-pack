@@ -83,7 +83,7 @@ options=(
   "Serial chain: vocals (mdx_extra_q) -> instrumental refine (htdemucs_ft)"
   "Drums focus: drums stem only (htdemucs_6s, saves drums.wav)"
   "Drumsep (kick/snare/toms/cymbals) using inagoy/drumsep model"
-  "De-reverb: two-stem with htdemucs_ft then FFmpeg afftdn on stems"
+  "De-reverb: treat isolated track with FFmpeg afftdn (light back/front pass)"
 )
 
 declare -a STEM_ARGS=()
@@ -131,9 +131,6 @@ select opt in "${options[@]}"; do
       ;;
     7)
       MODEL="dereverb"
-      STEM_ARGS=(--two-stem vocals)
-      OVERLAP="0.35"
-      SHIFTS="2"
       break
       ;;
     *)
@@ -256,32 +253,12 @@ elif [[ "$MODEL" == "drumsep" ]]; then
   postprocess_stems "$stem_dir"
   echo "Done. Drumsep stems (kick/snare/toms/cymbals) in $stem_dir"
 elif [[ "$MODEL" == "dereverb" ]]; then
-  CMD=(
-    "$PYTHON" -m demucs.separate
-    -n htdemucs_ft
-    -d "$DEVICE"
-    --repo "$REPO_MODELS"
-    --two-stem vocals
-    --overlap "$OVERLAP"
-    --shifts "$SHIFTS"
-    "$INPUT"
-    -o "$OUT_DIR"
-  )
-  echo "Device: $DEVICE"
-  echo "Output directory: $OUT_DIR"
-  echo "Running: ${CMD[*]}"
-  run_with_spinner "${CMD[@]}"
-  stem_dir="$OUT_DIR/htdemucs_ft/${BASE_NAME}"
-  voc="$stem_dir/vocals.wav"
-  inst="$stem_dir/no_vocals.wav"
-  if [[ -f "$voc" ]]; then
-    ffmpeg_dereverb "$voc" "$stem_dir/vocals_dereverb.wav"
-  fi
-  if [[ -f "$inst" ]]; then
-    ffmpeg_dereverb "$inst" "$stem_dir/no_vocals_dereverb.wav"
-  fi
-  postprocess_stems "$stem_dir"
-  echo "Done. De-reverbed stems in $stem_dir (vocals_dereverb.wav/no_vocals_dereverb.wav)"
+  # Expect isolated input (vocals or single instrument). Apply a double-pass afftdn.
+  out_file="$OUT_DIR/${BASE_NAME}_dereverb.wav"
+  echo "Device: $DEVICE (not used)"
+  echo "De-reverbing isolated track with FFmpeg afftdn..."
+  run_with_spinner ffmpeg_dereverb "$INPUT" "$out_file"
+  echo "Done. De-reverbed file at $out_file"
 else
   CMD=(
     "$PYTHON" -m demucs.separate
