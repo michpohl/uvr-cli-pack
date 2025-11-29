@@ -1,0 +1,10 @@
+venv/
+context-venv/
+__pycache__/
+*.pyc
+.DS_Store
+.cache/
+models/
+demucs-test/
+*.wav
+*.mp3

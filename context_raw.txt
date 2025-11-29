@@ -1,0 +1,1242 @@
+UVR (Ultimate Vocal Remover): The Question. The Journey! | AudioSEX - Professional Audio Forum
+AudioSEX - Professional Audio Forum
+Home
+Forums
+>
+Workshop
+>
+Working with Sound
+>
+UVR (Ultimate Vocal Remover): The Question. The Journey!
+Discussion in '
+Working with Sound
+' started by
+tommyzai
+,
+Aug 1, 2025
+.
+Page 1 of 5
+1
+2
+3
+4
+5
+Next
+tommyzai
+Guest
+I've noticed that many users recommend a series of modules to achieve a desired stem separation, for example:
+UVR-MDX-NET Karaoke + VR5_HP-Karaoke-UVR
+Or
+MDX-NET HQ 5 + Inst Main
+Or
+The Attached Chart, which really confuses me.
+When I put more than one module in Ensemble mode, I get a bunch of stems . . . like it's stemming all the modules and giving me choices for comparison. Is there a way to have a few modules in a series, i.e., A+B+C=Stems from the combination of A,B,C processed in a row??
+Any help and/or thoughts are appreciated.
+Like  x
+1
+Useful  x
+1
+List
+tommyzai
+,
+Aug 1, 2025
+1
+Ads Master
+PulseWave
+Audiosexual
+Joined:
+May 4, 2025
+Messages:
+3,050
+Likes Received:
+1,668
+Best Answer
+Spoiler:
+Source: Grok KI
+You’re absolutely right to notice the confusion around using multiple modules in
+Ultimate Vocal Remover (UVR) Ensemble Mode
+, as it can indeed produce multiple stem outputs rather than a single, optimized result from a sequential process. Your question about processing modules in a series (e.g., A → B → C to produce a final stem) is a great one, as UVR’s Ensemble Mode doesn’t natively work this way—it combines the outputs of multiple models in parallel rather than chaining them sequentially. However, there are ways to achieve a serial processing workflow to refine stem separation using multiple models. Let’s break it down and address your query step-by-step.
+Understanding UVR Ensemble Mode
+In UVR5,
+Ensemble Mode
+is designed to run multiple models simultaneously (in parallel) and then combine their outputs using algorithms like
+Max Spec
+or
+Average
+to produce a single set of stems (e.g., vocals and instrumental). Each model processes the input audio independently, and UVR blends the results based on the selected ensemble algorithm. This is why you get multiple stems when you select several models—it’s not processing them in a series but rather generating outputs from each and then merging them.
+For example:
+If you select
+UVR-MDX-NET Karaoke
+,
+VR5_HP-Karaoke-UVR
+, and
+MDX-NET Inst Main
+in Ensemble Mode, UVR runs all three models on the input audio and combines their outputs to produce a single vocal and instrumental stem pair (or more, depending on settings).
+The “bunch of stems” you’re seeing is likely due to UVR saving individual model outputs alongside the ensemble result, especially if you have options like
+Save All Outputs
+or
+Save Split Vocal/Instrumental Outputs
+enabled in the settings.
+To process models in a series (A → B → C), you need to manually chain the processing steps, as UVR5 doesn’t have a built-in feature for automated sequential processing. Below, I’ll explain how to achieve this and provide recommendations based on your examples (e.g., UVR-MDX-NET Karaoke, VR5_HP-Karaoke-UVR, MDX-NET HQ 5, Inst Main) and the confusion around charts like the one you mentioned.
+How to Process Modules in Series
+To process stems sequentially (e.g., A → B → C), you’ll need to run multiple passes in UVR, where the output of one model becomes the input for the next. Here’s a step-by-step guide to achieve this:
+Step 1: Understand Your Goal
+Before starting, clarify what stems you want (e.g., vocals only, instrumental only, or both, or even separating main vocals from backing vocals). Sequential processing is often used to refine results, such as:
+Cleaning up vocal artifacts after an initial separation.
+Isolating main vocals from backing vocals.
+Enhancing instrumental quality by reducing vocal bleed.
+For example:
+UVR-MDX-NET Karaoke + VR5_HP-Karaoke-UVR
+: This combination is often used to isolate backing vocals or clean lead vocals.
+MDX-NET HQ 5 + Inst Main
+: This is typically for high-quality instrumental extraction with minimal vocal bleed.
+The “Attached Chart” you mentioned likely refers to a community-shared workflow (e.g., from Reddit or Discord) that suggests specific model combinations or settings for optimal results. Since I don’t have access to the chart, I’ll focus on common serial workflows based on the models you listed.
+Step 2: Run the First Model
+Open UVR5
+and select your input audio file (e.g., MP3, WAV, FLAC).
+Choose a single model (not Ensemble Mode) to start the process. For example:
+Select
+MDX-NET
+as the process method and
+UVR-MDX-NET Karaoke
+as the model for vocal/instrumental separation.
+Alternatively, use
+MDX-NET Inst HQ 5
+for high-quality instrumental extraction.
+Configure settings:
+Output Format
+: WAV or FLAC for lossless quality (important for subsequent passes).
+Denoise
+: Set to
+None
+or
+Auto
+unless you specifically need denoising (e.g., for noisy input).
+Overlap
+: Default (0.75) is usually fine, but you can experiment with 0.5–0.99 for cleaner results at the cost of longer processing time.
+Vocals Only
+: Check this if you only want the vocal stem for the next pass.
+Process the audio and save the output to a designated folder.
+You’ll get two files (e.g., song_UVR-MDX-NET-Karaoke_(Vocals).wav and song_UVR-MDX-NET-Karaoke_(Instrumental).wav).
+Step 3: Use the Output as Input for the Next Model
+Take the output stem from the first pass (e.g., the vocal stem from UVR-MDX-NET Karaoke) and load it as the input for the next model.
+For example, if you’re refining vocals, load song_UVR-MDX-NET-Karaoke_(Vocals).wav into UVR.
+Select the next model in the sequence. For example:
+Choose
+VR Architecture
+and
+5_HP-Karaoke-UVR
+to clean up the vocal stem or separate main vocals from backing vocals.
+Ensure
+Vocals Only
+is checked if you’re focusing on vocals, and uncheck
+Save Split Instrumental Outputs
+to avoid unnecessary files.
+Process the audio again and save the output.
+Step 4: Repeat for Additional Models
+Take the output from the second pass (e.g., song_5_HP-Karaoke-UVR_(Vocals).wav) and use it as input for the third model, such as
+UVR-MDX-NET Inst Main
+or another model like
+Kim Vocal 2
+for further refinement.
+Adjust settings as needed (e.g., overlap, denoise, aggression for VR models).
+Process and save the final output.
+Step 5: Combine or Finalize
+If you’re aiming for a single high-quality stem, the final output from the last pass is your result.
+If you need both vocals and instrumental stems, you may need to process the instrumental output from the first pass separately or rely on the initial separation if it’s clean enough.
+To reduce vocal bleed in instrumentals, you can subtract the refined vocal stem from the original audio (using phase inversion in a DAW like Audacity or Reaper) to create a cleaner instrumental.
+Example Workflow for Your Models
+Based on the models you mentioned (
+UVR-MDX-NET Karaoke
+,
+VR5_HP-Karaoke-UVR
+,
+MDX-NET HQ 5
+,
+Inst Main
+), here’s a practical serial workflow to separate main vocals, backing vocals, and instrumental stems:
+Goal: Separate Main Vocals, Backing Vocals, and Instrumental
+First Pass: Initial Vocal/Instrumental Separation
+Model
+: MDX-NET → UVR-MDX-NET Karaoke
+Settings
+:
+Process Method: MDX-NET
+Main Stem Pair: Vocals/Instrumental
+Overlap: 0.75
+Denoise: Auto or None
+Output Format: WAV
+Output
+: song_UVR-MDX-NET-Karaoke_(Vocals).wav (total vocals) and song_UVR-MDX-NET-Karaoke_(Instrumental).wav
+Purpose
+: This model is great for high-quality vocal/instrumental separation. It extracts all vocals (main + backing) with minimal instrumental bleed.
+Second Pass: Separate Main Vocals from Backing Vocals
+Input
+: song_UVR-MDX-NET-Karaoke_(Vocals).wav
+Model
+: VR Architecture → 5_HP-Karaoke-UVR
+Settings
+:
+Process Method: VR Architecture
+Check
+Vocals Only
+Aggression: 5 (default for vocals)
+Window Size: 512 (balance of speed and quality)
+Output Format: WAV
+Output
+:
+song_5_HP-Karaoke-UVR_(Vocals).wav (main vocals)
+song_5_HP-Karaoke-UVR_(Instrumental).wav (backing vocals)
+Purpose
+: 5_HP-Karaoke-UVR is designed to isolate lead vocals while leaving backing vocals in the “instrumental” output.
+Third Pass: Refine Instrumental (Optional)
+Input
+: song_UVR-MDX-NET-Karaoke_(Instrumental).wav from the first pass
+Model
+: MDX-NET → UVR-MDX-NET Inst Main or MDX-NET Inst HQ 5
+Settings
+:
+Process Method: MDX-NET
+Main Stem Pair: Vocals/Instrumental
+Overlap: 0.75–0.99 (higher for cleaner results)
+Denoise: Auto or None
+Output Format: WAV
+Output
+: song_UVR-MDX-NET-Inst-Main_(Instrumental).wav (refined instrumental)
+Purpose
+: Inst Main or HQ 5 reduces vocal bleed in the instrumental stem, producing a cleaner result.
+Result:
+Main Vocals
+: From the second pass (song_5_HP-Karaoke-UVR_(Vocals).wav)
+Backing Vocals
+: From the second pass (song_5_HP-Karaoke-UVR_(Instrumental).wav)
+Instrumental
+: From the first or third pass, depending on quality (song_UVR-MDX-NET-Karaoke_(Instrumental).wav or song_UVR-MDX-NET-Inst-Main_(Instrumental).wav)
+Addressing the Chart Confusion
+The “Attached Chart” you mentioned is likely a community-created guide (e.g., from Reddit, Discord, or MVSep) that outlines model combinations or settings for specific outcomes. These charts often confuse users because they list multiple models (e.g., UVR-MDX-NET Karaoke, Inst HQ 5, Inst Main) with settings like overlap, denoise, or ensemble algorithms without clearly explaining whether they’re used in parallel (Ensemble Mode) or in series. Here’s how to interpret and use such charts:
+Check for Sequential Instructions
+: If the chart suggests running one model’s output through another (e.g., “Use MDX-NET Karaoke, then run vocals through 5_HP-Karaoke-UVR”), it’s describing a serial process like the one above.
+Look for Ensemble Recommendations
+: If it lists multiple models with settings like “Max Spec/Max Spec” or “Average/Average,” it’s for Ensemble Mode, where models are run in parallel and combined.
+Simplify the Workflow
+: Focus on 2–3 models that align with your goal (e.g., vocals, instrumental, or specific stems like bass/drums). Avoid overloading with too many models, as it increases processing time and may not improve results significantly.
+Join Communities for Clarity
+: The UVR Discord or r/IsolatedTracks on Reddit often share updated charts and workflows. For example, a 2024 Reddit post details using MDX Kim Vocal 2 followed by 5_HP-Karaoke-UVR for main/backing vocal separation.
+If you can share specific details from the chart (e.g., model names, settings, or goals), I can help tailor the workflow further.
+Tips to Avoid Multiple Stems and Streamline Processing
+To prevent UVR from generating excessive stems and focus on serial processing:
+Disable Extra Outputs
+:
+In
+Additional Settings
+→
+Vocal Splitter Options
+, uncheck
+Save Split Vocal Instruments
+unless you specifically need separate lead/backing vocal stems.
+In Ensemble Mode, uncheck
+Save All Outputs
+to avoid saving individual model results.
+Use Single Models for Each Pass
+: Instead of Ensemble Mode, select one model per pass (e.g., MDX-NET → UVR-MDX-NET Karaoke, then VR Architecture → 5_HP-Karaoke-UVR).
+Check GPU Conversion
+: Enable
+GPU Conversion
+if you have a compatible GPU (e.g., NVIDIA with CUDA) to speed up processing. Ensure your GPU drivers and CUDA are up to date to avoid long processing times.
+Test with Small Files
+: Use a short audio clip (e.g., 30 seconds) to test your workflow before processing full tracks, as serial processing can be time-consuming.
+Optimize Settings
+:
+Overlap
+: Higher values (0.75–0.99) improve quality but increase processing time.
+Denoise
+: Use
+Auto
+or
+Denoise Model
+for noisy inputs, but avoid overusing it to prevent audio degradation.
+VR Aggression
+: For VR models like 5_HP-Karaoke-UVR, set aggression to 5 for vocals or 10 for instrumentals to balance extraction strength.
+Recommended Models for Common Goals
+Based on your examples and community recommendations:
+High-Quality Vocals
+: Start with
+MDX-NET: UVR-MDX-NET Karaoke
+or
+Kim Vocal 2
+, then refine with
+VR: 5_HP-Karaoke-UVR
+for main/backing vocal separation.
+Clean Instrumentals
+: Use
+MDX-NET: UVR-MDX-NET Inst HQ 5
+or
+Inst Main
+with high overlap (0.99) and denoise off. Combine with
+Demucs v4 | htdemucs_ft
+in Ensemble Mode for multi-stem projects.
+Backing Vocals
+: Run vocals from MDX-NET through
+VR: 5_HP-Karaoke-UVR
+or
+VR: UVR-BVE-4B_SN-44100-1
+.
+Multi-Stem (Bass, Drums, etc.)
+: Use
+Demucs v4 | htdemucs_ft
+or
+MDX23C-InstVoc HQ
+for 4–6 stem separation, then refine specific stems with targeted models.
+Why Serial Processing Works
+Serial processing allows each model to focus on its strengths:
+MDX-NET models
+(e.g., UVR-MDX-NET Karaoke, Inst HQ 5) excel at initial vocal/instrumental separation due to their high SDR (Signal-to-Distortion Ratio) scores.
+VR models
+(e.g., 5_HP-Karaoke-UVR) are great for refining vocals, especially for karaoke or backing vocal isolation, as they target specific vocal characteristics.
+Demucs models
+(e.g., v4 | htdemucs_ft) are better for multi-stem separation (bass, drums, etc.) but may have more bleed in vocals compared to MDX-NET.
+By chaining these models, you leverage their complementary strengths to reduce artifacts and improve stem quality.
+Additional Resources
+UVR Documentation
+: Check the official GitHub page for model descriptions and updates.
+Community Guides
+: Join the Audio Separation Discord or check r/IsolatedTracks for user-shared workflows.
+MVSep Leaderboards
+: Visit
+https://mvsep.com/quality_checker/
+for model performance metrics (e.g., SDR scores) to choose the best models for your needs.
+YouTube Tutorials
+: Search for tutorials like “How to extract vocals with UVR5” for visual guides.
+Final Thoughts
+To achieve A → B → C processing in UVR5, you need to manually run each model pass, using the output of one as the input for the next. This serial approach is more labor-intensive than Ensemble Mode but allows precise refinement (e.g., cleaning vocals with 5_HP-Karaoke-UVR after MDX-NET Karaoke). For the models you mentioned, start with
+UVR-MDX-NET Karaoke
+for initial separation, then use
+5_HP-Karaoke-UVR
+to isolate main/backing vocals, and optionally refine instrumentals with
+Inst HQ 5
+or
+Inst Main
+. Disable extra output options to avoid clutter, and test settings on short clips to optimize your workflow.
+If you have specific details about the chart or your desired output (e.g., only vocals, only instrumental, or specific stems), let me know, and I can refine the workflow further!
+Like  x
+2
+List
+PulseWave
+,
+Aug 1, 2025
+2
+akbarz
+Kapellmeister
+Joined:
+Sep 28, 2017
+Messages:
+75
+Likes Received:
+64
+Location:
+Hell on Earth
+im sorry i don't understand your question correctly and i cant answer it...
+but remember, that graph is old... there is new models now... they are good and no need for Ensembling...
+my suggestion:
+just use becruily inst and vocal
+inst stems: online: mvsep-> bs roformer sw / offline : zftorbo bs roformer or htdemucs_ft (you can Ensemble all demucs ones)  / the mvsep one is best that you can get for now
+reverb: anvuew models
+karaoke: becruily
+this doc can help you( but dont lost in it):
+https://docs.google.com/document/d/17fjNvJzj8ZGSer7c7OFe_CNfUKbAxEh_OBv94ZdRG5c
+Useful  x
+2
+Like  x
+1
+List
+akbarz
+,
+Aug 1, 2025
+3
+tommyzai
+Guest
+PulseWave said:
+↑
+Spoiler:
+Source: Grok KI
+If you have specific details about the chart or your desired output (e.g., only vocals, only instrumental, or specific stems), let me know, and I can refine the workflow further!
+Click to expand...
+Thanks so much for taking the time to share such a clear, comprehensive explanation. MUCH appreciated! If not too much trouble, would you kindly provide your suggestion for the following two types of separation?
+1. Vocals. Whatever cleanly separates them from the entire instrumental track. I don't mind lead and backing sandwiched together . . . just as long as they are both pulled out. Yet, if there is a way to also separate lead and harmonies after the fact . . . that would also be useful.
+2. Drums. I'm desperately trying to extract drum loops from full performances. I use these for practice, quick song assembly, and as a teaching tool.
+Any thoughts or suggestions would be appreciated. Note: I realize that one model and associated settings will not always yield the best results in all situations. I'm hopeful to find a workflow and parameters that give me the best chance(s).
+Finally, in your opinion, is UVR the best for separating at this moment in time? Others seem to package it all in easy to use interfaces, but are any of the alternatives better at doing any kind of separation?
+THANK YOU!!!!!!
+Last edited by a moderator:
+Aug 5, 2025
+tommyzai
+,
+Aug 1, 2025
+4
+PulseWave
+Audiosexual
+Joined:
+May 4, 2025
+Messages:
+3,050
+Likes Received:
+1,668
+Spoiler:
+Source: Grok KI
+I understand you're looking for guidance on using
+Ultimate Vocal Remover (UVR)
+for vocal and drum separation, along with an evaluation of whether UVR is the best tool for these tasks in 2025. Below, I’ll address your questions in detail, providing recommended workflows and settings for vocal and drum separation, and comparing UVR to other available tools based on the latest information. I’ll keep it concise yet comprehensive, focusing on practical advice for your use cases (extracting vocals and drum loops for practice, song assembly, and teaching).
+1. Vocal Separation with UVR
+Goal
+: Cleanly separate vocals (lead and backing combined) from the instrumental track, with an optional method to further separate lead and backing vocals.
+Recommended Workflow for Vocal Separation
+UVR is highly effective for vocal separation due to its advanced AI models, particularly the MDX-Net and VR architectures. Here’s a step-by-step workflow to achieve clean vocal extraction:
+Model Selection
+:
+Primary Model
+: Use the
+MDX23C-InstVoc HQ
+model for high-quality vocal/instrumental separation. This model is praised for its full-band processing (unlike Spleeter’s 11kHz cutoff) and minimal artifacts.
+Alternative Model
+: If MDX23C-InstVoc HQ isn’t available in your UVR version, use
+Kim Vocal 2 (MDX)
+for clean vocal stems. It’s noted for producing high-quality results with fewer processing steps.
+Ensemble Mode
+: For the best results, enable UVR’s ensemble mode, combining
+MDX23C-InstVoc HQ
+with
+Kim Vocal 1
+or
+Voc-FT
+. This averages outputs from multiple models to reduce artifacts and improve clarity.
+Settings
+:
+Segment Size (Chunks)
+: Set to default (e.g., 32 or 64). Larger segments (e.g., 128) improve quality but require more GPU memory and processing time.
+Overlap
+: Use a moderate overlap (e.g., 0.5–0.8) to balance quality and processing speed. Higher overlap (e.g., 0.9) can reduce artifacts but increases computation time.
+Output Format
+: Export in
+WAV
+for the highest quality, especially for further editing or remixing. UVR supports MP3, FLAC, and WAV, but WAV minimizes quality loss.
+GPU Acceleration
+: If you have an NVIDIA GPU with CUDA cores (e.g., RTX 1060 or better), enable GPU rendering for faster processing (e.g., 30 seconds for a 3–4 minute song). CPU rendering is viable but slower.
+Post-Processing for Cleaner Vocals
+:
+Run the vocal output through
+VR De-Reverb
+and
+VR De-Echo-Normal
+models sequentially to reduce reverb and echo artifacts. This is particularly effective for cleaner vocals without metallic or “blip-shatter” sounds.
+Example Workflow: Process with
+MDX Kim Vocal 2
+, then apply
+VR De-Reverb
+, followed by
+VR De-Echo-Normal
+. This simplifies the process while maintaining quality.
+Note
+: Some users report metallic artifacts with de-echo models. If this occurs, try only
+VR De-Reverb
+or adjust input audio quality (higher-quality inputs like 44.1kHz WAV yield better results).
+Optional: Separating Lead and Backing Vocals
+:
+UVR includes a
+Lead & Back Vocal Splitter
+option in some models, which can separate lead vocals from backing vocals. Use the
+MDX-B Karaoke
+model or check MVSEP’s
+Medley Vox
+model for multi-singer separation. These models are designed for high-quality lead vocal extraction and can handle backing vocals to some extent.
+Process
+: After extracting the vocal stem (lead + backing), run it through the
+Lead & Back Vocal Splitter
+in UVR or MVSEP’s
+Medley Vox
+model. Note that this works best with tracks where vocals are distinct (e.g., no heavy reverb blending lead and backing).
+Limitations
+: If lead and backing vocals are heavily mixed or similar in frequency, separation quality may degrade. Test with a high-quality input file (e.g., 44.1kHz WAV).
+Tips for Success
+Input Quality
+: Use high-quality audio (e.g., 44.1kHz WAV or FLAC) to minimize artifacts. Lower-quality MP3s may leave faint vocal traces or introduce distortion.
+Experimentation
+: Vocal separation quality varies by song due to mixing styles. Test multiple models (e.g., MDX23C, Kim Vocal 2, Voc-FT) and ensemble combinations for each track.
+Cleaning Up Artifacts
+: If artifacts persist, import the vocal stem into a DAW (e.g., Audacity, Logic Pro) and apply light EQ or noise reduction to remove residual instrumental bleed.
+2. Drum Separation with UVR
+Goal
+: Extract clean drum loops from full performances for practice, song assembly, and teaching.
+Recommended Workflow for Drum Separation
+UVR’s
+Demucs v4
+models are particularly effective for drum separation, as they can isolate drums, bass, vocals, and other instruments into separate stems.
+Model Selection
+:
+Primary Model
+: Use
+Demucs v4: htdemucs_ft
+for drum separation. This model is specifically recommended for extracting drums and bass with high quality and minimal artifacting, even in busy mixes like death metal.
+Alternative Model
+:
+Demucs4 HT
+or
+BS Roformer SW
+(available via MVSEP integration in UVR) can produce six stems (vocals, drums, bass, piano, guitar, other) with excellent quality. BS Roformer SW is noted for superior multi-stem separation.
+Ensemble Mode
+: Combine
+Demucs v4: htdemucs_ft
+with
+MVSep Drums
+or
+BS Roformer SW
+in ensemble mode to improve drum isolation accuracy.
+Settings
+:
+Segment Size (Chunks)
+: Default (e.g., 32 or 64) is usually sufficient. For complex tracks with dense percussion, try a larger segment size (e.g., 128) for better quality at the cost of longer processing.
+Overlap
+: Set to 0.5–0.8 for a balance of quality and speed. Higher overlap (e.g., 0.9) can improve clarity in busy mixes.
+Output Format
+: Export in
+WAV
+for high-quality drum loops suitable for practice or teaching.
+GPU Acceleration
+: Enable GPU rendering with an NVIDIA GPU for faster processing (e.g., 30 seconds for a 4-stem separation on an RTX 2070).
+Post-Processing for Drum Loops
+:
+DrumSep Model
+: For finer drum separation, use the
+MVSep DrumSep
+model, which splits drums into kick, snare, toms, and cymbals (hi-hat, ride, crash). This is ideal for creating specific drum loops or isolating elements for teaching.
+Cleaning Artifacts
+: If residual bass or guitar bleed occurs, import the drum stem into a DAW and apply a high-pass filter (e.g., 100–150 Hz) to remove low-frequency bleed or use noise reduction tools.
+Loop Creation
+: For practice or song assembly, use a DAW to trim the drum stem into loops. Tools like Ableton Live or Logic Pro can help quantize or adjust timing for seamless loops.
+Tips for Success
+Song Complexity
+: Drum separation works best in tracks with distinct drum parts. In dense or heavily compressed mixes (e.g., modern pop or metal), some bleed from other instruments may occur. Test with
+Demucs v4
+and
+BS Roformer SW
+to find the best model for each song.
+Practice Use
+: For teaching, export stems at 48kHz WAV to ensure clarity when demonstrating drum patterns. Use the
+DrumSep
+model to isolate specific drum components (e.g., kick or snare) for focused lessons.
+Batch Processing
+: UVR supports batch processing, so you can process multiple tracks at once for efficient loop creation.
+3. Is UVR the Best for Stem Separation in 2025?
+UVR is widely regarded as one of the best tools for vocal and drum separation in 2025 due to its open-source nature, high-quality AI models, and flexibility. However, other tools offer unique advantages, particularly in ease of use or specific use cases. Below is a comparison of UVR with top alternatives, focusing on vocal and drum separation quality, ease of use, and suitability for your needs.
+Why UVR Stands Out
+Quality
+: UVR’s
+MDX-Net
+and
+Demucs v4
+models deliver studio-quality vocal and drum separation, often outperforming commercial tools like iZotope RX or Spleeter in specific scenarios. Its ensemble mode enhances results by combining multiple models.
+Flexibility
+: UVR supports a wide range of models (e.g., MDX23C, Kim Vocal, Demucs, BS Roformer) and allows customization of settings like segment size and overlap, making it ideal for advanced users.
+Free and Open-Source
+: Unlike paid tools, UVR is free, with no limitations, and supports Windows, macOS, and Linux, including Apple Silicon.
+Community Support
+: Continuous updates and a strong community (e.g., GitHub, Discord) ensure access to the latest models and troubleshooting.
+Drum Separation
+: UVR’s
+Demucs v4
+and
+DrumSep
+models are particularly effective for extracting clean drum stems, even in complex mixes, making it a top choice for your drum loop needs.
+Limitations of UVR
+Learning Curve
+: UVR’s interface is utilitarian, and selecting the right model/settings requires experimentation, which can be intimidating for beginners.
+Processing Time
+: Without a compatible GPU, processing can be slow (e.g., up to an hour for complex tracks).
+No Real-Time Preview
+: You must process the file to hear results, which can slow workflows compared to tools with real-time previews.
+Installation
+: UVR requires a 1.5–5GB download and may have compatibility issues on older systems (e.g., Windows 7 or Intel Pentium CPUs).
+Comparison with Alternatives
+Here’s how UVR compares to other leading vocal and drum separation tools in 2025, based on available data:
+LALAL.AI
+:
+Pros
+:
+Browser-based, user-friendly interface, ideal for casual users or beginners.
+Supports vocal, drum, bass, guitar, piano, and more, with high-quality separation using
+Stem Splitter
+and
+Lead & Back Vocal Splitter
+.
+Fast processing (e.g., 20 seconds for a 3m40s song) and supports multiple formats (MP3, WAV, FLAC, MP4).
+Cons
+:
+Subscription-based, with limited free tier (e.g., 10 minutes of processing).
+Less customizable than UVR; fewer model options for fine-tuning.
+Suitability
+: Great for quick, hassle-free vocal and drum separation, but less flexible for advanced users or those needing free tools.
+Moises.ai
+:
+Pros
+:
+Browser-based and mobile-friendly, with an intuitive interface.
+Separates vocals, drums, bass, and more, with tools to adjust tempo/pitch for practice (ideal for your teaching use case).
+Can split lead and backing vocals, similar to UVR’s capabilities.
+Cons
+:
+Subscription-based with a limited free plan.
+Separation quality is slightly inferior to UVR for complex tracks, with occasional artifacts.
+Suitability
+: Excellent for practice and teaching due to tempo/pitch controls, but UVR outperforms for studio-quality drum and vocal stems.
+iZotope RX 11
+:
+Pros
+:
+Professional-grade audio repair toolkit with
+Music Rebalance
+module for vocal and drum separation.
+Cleaner separations with fewer artifacts than UVR in some cases, especially for noisy recordings.
+Integrates with DAWs and offers real-time previews.
+Cons
+:
+Expensive (paid software, not open-source).
+Less specialized for drum separation compared to UVR’s Demucs models.
+Suitability
+: Best for professionals needing a complete audio repair suite, but UVR is more cost-effective for vocal/drum separation.
+SpectraLayers 11
+:
+Pros
+:
+Advanced stem separation with modified models for vocals, brass, and backing vocals.
+Improved GPU acceleration in recent updates, though still slower than UVR on NVIDIA GPUs.
+Cons
+:
+Paid software, less cost-effective than UVR.
+Slower processing (e.g., 1 hour for a 1-hour file without CUDA).
+Suitability
+: Good for users already invested in Steinberg products, but UVR offers better value and speed for vocal/drum separation.
+MVSEP
+:
+Pros
+:
+Web-based service with state-of-the-art models (e.g.,
+BS Roformer
+,
+MelBand Roformer
+) integrated into UVR.
+Excellent for multi-stem separation (vocals, drums, bass, piano, guitar), with high ratings for drum and bass isolation.
+Cons
+:
+100MB file size limit for uploads, less versatile than UVR’s standalone software.
+Requires internet access, unlike UVR’s offline capability.
+Suitability
+: Strong for drum separation, but UVR’s integration of MVSEP models makes it redundant unless you prefer a web-based workflow.
+RipX
+:
+Pros
+:
+High-quality stem separation, reportedly better than iZotope RX and Acon Remix in some tests.
+User-friendly for isolating vocals and drums.
+Cons
+:
+Paid software, less accessible than UVR.
+Less community support and fewer model options compared to UVR.
+Suitability
+: A strong alternative for paid users, but UVR’s free models often match or exceed its performance for vocals and drums.
+Is UVR the Best?
+For Your Needs
+: UVR is likely the best choice for vocal and drum separation in 2025 due to its
+free, open-source nature
+,
+high-quality models
+(MDX23C, Demucs v4, BS Roformer), and
+flexibility
+for advanced users. Its ability to handle complex tracks and produce clean drum loops (via Demucs and DrumSep) makes it ideal for your practice, song assembly, and teaching goals. The ensemble mode and post-processing options (de-reverb, de-echo) further enhance vocal clarity.
+Alternatives for Ease of Use
+: If you prioritize simplicity,
+LALAL.AI
+or
+Moises.ai
+offer browser-based interfaces that are easier for beginners but lack UVR’s customization and cost-free model.
+Alternatives for Professionals
+:
+iZotope RX 11
+is better for professional audio engineers needing real-time previews and a broader repair toolkit, but it’s expensive and less specialized for drum separation.
+Drum-Specific Advantage
+: UVR’s
+Demucs v4
+and
+DrumSep
+models are unmatched for drum loop extraction, especially in complex genres like death metal, making it superior to most alternatives for your drum-focused use case.
+Final Recommendations
+For Vocals
+:
+Use
+MDX23C-InstVoc HQ
+or
+Kim Vocal 2
+with ensemble mode (combine with
+Voc-FT
+).
+Apply
+VR De-Reverb
+and
+VR De-Echo-Normal
+for cleaner results.
+For lead/backing vocal separation, use
+MDX-B Karaoke
+or
+Medley Vox
+(via MVSEP integration).
+Export in WAV and test multiple models per song for optimal results.
+For Drums
+:
+Use
+Demucs v4: htdemucs_ft
+or
+BS Roformer SW
+for multi-stem separation.
+Use
+MVSep DrumSep
+for isolating kick, snare, toms, and cymbals.
+Set moderate segment size (32–64) and overlap (0.5–0.8), exporting in WAV.
+Clean up bleed in a DAW if needed.
+Why Choose UVR
+: UVR’s combination of free access, high-quality AI models, and community support makes it the top choice for vocal and drum separation in 2025, especially for your use cases. Its
+Demucs v4
+and
+DrumSep
+models are particularly strong for drum loops, and
+MDX-Net
+models excel for vocals. If ease of use is a priority, test
+LALAL.AI
+or
+Moises.ai
+, but UVR’s flexibility and cost-free nature are hard to beat.
+Additional Tips
+:
+Download the latest UVR version (v5.6.0 or higher) from the official GitHub:
+https://github.com/Anjok07/ultimatevocalremovergui
+.
+Use the
+Download Center
+in UVR to access “pro” models like MDX23C or Kim Vocal 2 (free with a Patreon code).
+Join the UVR Discord community for real-time advice on model selection and troubleshooting.
+If budget allows, consider
+iZotope RX 11
+for professional-grade post-production, but UVR is sufficient for most of your needs.
+Conclusion
+UVR is an excellent choice for separating vocals and drums in 2025, offering high-quality results, flexibility, and no cost. For vocals,
+MDX23C-InstVoc HQ
+with post-processing (de-reverb, de-echo) ensures clean stems, with
+MDX-B Karaoke
+for lead/backing separation. For drums,
+Demucs v4: htdemucs_ft
+and
+DrumSep
+provide precise loop extraction, ideal for practice and teaching. While
+LALAL.AI
+and
+Moises.ai
+are easier to use, and
+iZotope RX 11
+offers professional features, UVR’s performance and price (free) make it the best overall for your needs. Experiment with models and settings, and leverage UVR’s community for song-specific advice.
+If you have further questions or need help with specific tracks, let me know, and I can guide you through tweaking settings or troubleshooting!
+Sources
+:
+20 -Beiträge
+25 Websites
+Like  x
+1
+List
+PulseWave
+,
+Aug 1, 2025
+5
+tommyzai
+Guest
+Holy Moly! PulseWave is like a human ChatGPT on steroids. I can't thank you enough. This thread should be saved!
+You wrote, "If budget allows, consider
+iZotope RX 11
+for professional-grade post-production, but UVR is sufficient for most of your needs."
+Would that be for stem separation or for cleaning up the UVR stems, i.e., de-noise, de-reverb, etc.?
+Funny  x
+3
+Love it!  x
+1
+List
+tommyzai
+,
+Aug 1, 2025
+6
+tommyzai
+Guest
+I am having trouble finding these:
+MDX-B Karaoke
+Medley Vox
+(via MVSEP integration)
+MVSep DrumSep
+tommyzai
+,
+Aug 1, 2025
+7
+PulseWave
+Audiosexual
+Joined:
+May 4, 2025
+Messages:
+3,050
+Likes Received:
+1,668
+tommyzai said:
+↑
+You wrote, "If budget allows, consider
+iZotope RX 11
+for professional-grade post-production, but UVR is sufficient for most of your needs."
+Click to expand...
+iZotope RX 11 is recommended primarily for cleaning up UVR stems (e.g., de-noising, de-reverb, de-clicking, spectral repair, etc.) rather than for stem separation itself. UVR (Ultimate Vocal Remover) is already effective for stem separation, splitting audio into vocals, instruments, drums, etc. However, UVR's output can sometimes include artifacts, noise, or reverb that RX 11 can polish professionally. For most users, UVR handles separation well enough, and RX 11 would be overkill unless you need advanced post-production cleanup for high-quality results.
+Like  x
+1
+List
+PulseWave
+,
+Aug 1, 2025
+8
+akbarz
+Kapellmeister
+Joined:
+Sep 28, 2017
+Messages:
+75
+Likes Received:
+64
+Location:
+Hell on Earth
+tommyzai said:
+↑
+I am having trouble finding these:
+MDX-B Karaoke
+Medley Vox
+(via MVSEP integration)
+MVSep DrumSep
+Click to expand...
+mvsep ones are exclusive of their own, they are not public
+akbarz
+,
+Aug 1, 2025
+9
+tommyzai
+Guest
+akbarz said:
+↑
+mvsep ones are exclusive of their own, they are not public
+Click to expand...
+Is there anyway I/We can I get them?
+Useful  x
+1
+List
+tommyzai
+,
+Aug 1, 2025
+10
+akbarz
+Kapellmeister
+Joined:
+Sep 28, 2017
+Messages:
+75
+Likes Received:
+64
+Location:
+Hell on Earth
+no,
+its not public
+...  but you can use them. on their site.... its free
+Like  x
+1
+List
+akbarz
+,
+Aug 2, 2025
+11
+Djord Emer
+Audiosexual
+Joined:
+Sep 12, 2021
+Messages:
+1,196
+Likes Received:
+1,025
+Location:
+Taured
+I've been using MVSEP a lot lately, it's way faster and a lot of times better than my self hosted UVR.
+Like  x
+3
+Winner  x
+2
+Interesting  x
+1
+List
+Djord Emer
+,
+Aug 2, 2025
+12
+tommyzai
+Guest
+Does anyone know which website posts the most accurate, most recent benchmark results of all the models/algorithms for various stem seps?
+tommyzai
+,
+Aug 2, 2025
+13
+PulseWave
+Audiosexual
+Joined:
+May 4, 2025
+Messages:
+3,050
+Likes Received:
+1,668
+Spoiler:
+Source: ChatGPT KI
+If you're asking:
+“Which website posts the most accurate, most recent benchmark results for stem separation (various models/algorithms)?”
+— the clear answer is:
+✅
+MVSEP.com (Music & Voice Separation)
+• MVSEP hosts an up-to-date
+Quality Checker and leaderboards
+covering a wide range of models and model ensembles, with metrics (SDR scores) for vocals, instrumentals, bass/drums/other, etc.
+Reddit+4arXiv+4AudioSEX - Professional Audio Forum+4
+Reddit+15mvsep.com+15arXiv+15
+• The leaderboard is dynamic and updated regularly as new models appear (e.g. BS Roformer, MelRoformer, SCNet XL, MDX23C, htdemucs, etc.)
+Reddit+10mvsep.com+10mvsep.com+10
+• MVSEP metrics come from both public test sets (Musdb18HQ) and proprietary multisong/synth datasets
+Reddit+7mvsep.com+7music.ai+7
+TL;DR Model Highlights
+Best for vocals/instrumentals:
+Use the
+Ensemble
+models on MVSEP which combine UVR‑MDX‑NET variants (e.g. Voc_FT, MDX23C), BS Roformer, Mel‑Band Roformer, and SCNet XL. Ensemble from late 2024 (Dec) yields highest SDR for vocals (~14.09) and instrumental (~13.79)
+Reddit+15mvsep.com+15mvsep.com+15
+.
+Best for multi‑stem separations (bass, drums, other):
+The ensemble using
+Demucs4 HT variants
+, Demucs3 mmi, with ensemble of vocal models gives top overall SDR average (~13.67 in mid‑2025)
+Reddit+14mvsep.com+14mvsep.com+14
+.
+Best standalone single models:
+For vocals:
+UVR‑MDX‑NET‑Voc_FT or MDX Kimberley Jensen v2/v1 provide strong SDR on public Musdb18HQ
+Reddit+4mvsep.com+4mvsep.com+4
+.
+For bass/drums/other:
+Demucs3 Model B or htdemucs_ft variants are top picks
+arXiv+9mvsep.com+9AudioSEX - Professional Audio Forum+9
+.
+️ What the community says (Reddit opinions):
+“UVR5 … even better than lalalai… I keep being blown away by UVR.”
+Reddit+8Reddit+8Reddit+8
+“UVR5 is the only answer… GOAT”
+Reddit
+“If you still have instrumental bleeding … use MDX23C ensemble”
+Reddit
+In summary: users consistently recommend
+Ultimate Vocal Remover (UVR5)
+, especially using its ensemble mode with MDX variants and Demucs.
+So: Which site to track for the most accurate & recent benchmarks?
+➡️
+MVSEP.com
+is your official, most reliable source. The
+Quality Checker / Leaderboard
+pages should be your go-to reference; they give up‑to‑date SDR metrics and highlight the top-performing models and custom ensembles
+arXiv+14GitHub+14Reddit+14
+.
+If you're using UVR or MVSEP:
+Visit
+MVSEP’s leaderboard pages:
+Leaderboard
+for full algorithm comparison by stem type.
+Leaderboard2
+for multi‑stem model ranking (4 vs 6 stems)
+Reddit+12GitHub+12mvsep.com+12
+mvsep.com+10AudioSEX - Professional Audio Forum+10Reddit+10
+.
+Replicate top model or ensemble
+in UVR’s GUI using the specified models (e.g. Voc_FT, MDX23C, BS Roformer) and settings (shifts, overlap, average averaging, etc.)
+GitHub
+Scribd
+.
+Use Colab notebooks
+(e.g. MVSEP‑MDX23 Colab) if you want control or lack GPU locally (you’ll get same models used in MVSEP)
+Applio+1Reddit+1
+.
+Summary Table
+Use Case
+Recommended Best Source / Model
+For benchmarking & comparisons MVSEP.com Quality Checker / Leaderboards
+Best vocals/instrumental Latest MVSEP ensemble (MDX‑NET Voc_FT + MelRoformer + SCNet XL)
+Best full multi‑stem output MVSEP ensemble including Demucs4 HT variants and vocal models
+Running locally via UVR Use UVR5 GUI → replicate ensemble from leaderboard
+Running via cloud or Colab MVSEP.com queue or MVSEP‑MDX23 Colab notebooks
+Let me know if you'd like help parsing the leaderboard charts or replicating specific ensemble settings within UVR5 or Colab!
+Like  x
+1
+List
+PulseWave
+,
+Aug 2, 2025
+14
+tommyzai
+Guest
+Thanks so much, PulseWave.
+tommyzai
+,
+Aug 2, 2025
+15
+tommyzai
+Guest
+I am extremely grateful for all the advice and education regarding UVR, and I'm sure (with enough patience and experimentation, the results would be fantastic . . . however, I find this app way too complicated and convoluted. I'm trying to make music, and I'm certain going down this rabbit hole will keep me from actually making music. For many, diving deep into all these modules will be a fun adventure. In my case, using UVR is a stressful endeavor that will lead to unproductively . . . not to mention the 44.1 limitation.
+With that in mind, what other affordable, straightforward options are out there that yield good results?
+Just as I was about to give up on UVR, StudioJuan from Reddit wrote, "
+UVR. Open Source, FREE, and THE BEST, without question. You can try the latest up-to-date models online before you download at uvronline.app The app seems intimidating at first, but it's worth the hassle. Once you get it, it's incredibly fast, and you're running everything locally on your computer. I'm happy to help if someone has questions. Not much info online on how it works, but I've become quite an expert. Might even consider making a mini video tutorial or text guide if there's any interest.
+Just so you know: Most subscription online services use EXACTLY the same models. They're just an automated AI workflow behind the curtain with a nice user interface / front end on top.
+And one last tip: For getting the best possible quality audio files to work with, check out "lucida (dot) to" "
+Last edited by a moderator:
+Aug 3, 2025
+Interesting  x
+1
+List
+tommyzai
+,
+Aug 3, 2025
+16
+starkid84
+Platinum Record
+Joined:
+Mar 29, 2015
+Messages:
+195
+Likes Received:
+166
+tommyzai said:
+↑
+I've noticed that many users recommend a series of modules to achieve a desired stem separation, for example:
+UVR-MDX-NET Karaoke + VR5_HP-Karaoke-UVR
+Or
+MDX-NET HQ 5 + Inst Main
+Or
+The Attached Chart, which really confuses me.
+When I put more than one module in Ensemble mode, I get a bunch of stems . . . like it's stemming all the modules and giving me choices for comparison. Is there a way to have a few modules in a series, i.e., A+B+C=Stems from the combination of A,B,C processed in a row??
+Any help and/or thoughts are appreciated.
+Click to expand...
+UVR stands for (Ultimate Vocal remover).  Also, I would only worry about ensemble mode, if single model performance is not generating satisfactory results.
+Like  x
+1
+List
+starkid84
+,
+Aug 3, 2025
+17
+tommyzai
+Guest
+I'm still confused about ensemble mode, and I apologize to PulseWave for not understanding . . . Does ensemble mode take all models selected and generate a bunch of stems for each model, or are the models combined in some way to make one more "complete" stem(s). I keep reading and researching, but instead of gaining clarity I am increasing confusion. Any thoughts are appreciated. What is the simplest, most effective way to get the best stem sep results . . . in my case . . . lifting drum loops from full mixes?
+Thanks in advance.
+tommyzai
+,
+Aug 4, 2025
+18
+PulseWave
+Audiosexual
+Joined:
+May 4, 2025
+Messages:
+3,050
+Likes Received:
+1,668
+tommyzai said:
+↑
+What is the simplest, most effective way to get the best stem sep results . . . in my case . . . lifting drum loops from full mixes?
+Click to expand...
+Spoiler:
+Source: Grok KI
+I understand your confusion about Ultimate Vocal Remover’s (UVR) Ensemble Mode, and I’m happy to clarify it for you, especially since you’re focused on extracting drum loops from full mixes. I’ll explain Ensemble Mode clearly, address how it works for stem separation, and provide the simplest, most effective approach for isolating high-quality drum stems, leveraging UVR’s capabilities and insights from available resources.
+What is Ensemble Mode in UVR?
+Ensemble Mode in UVR is a feature that combines the outputs of multiple AI models to produce a single, optimized stem (or pair of stems, like drums and no-drums). Here’s how it works:
+Not Multiple Stems per Model
+: Ensemble Mode does
+not
+generate separate stems for each selected model. Instead, it processes the audio through each chosen model and then combines their outputs using a specified algorithm (e.g., Max Spec, Min Spec, or Avg/Avg) to create one final stem (or stem pair) that aims to be more accurate and cleaner than any single model’s output.
+How Models Are Combined
+: Each model in UVR (e.g., Demucs v4, MDX-Net, VR Arch) has strengths and weaknesses due to differences in training data, architecture, or focus (e.g., vocals vs. drums). Ensemble Mode leverages these differences by running the audio through all selected models and then using a mathematical approach to merge their results. For example:
+Max Spec/Min Spec
+: Selects the maximum or minimum spectral components from the models’ outputs to enhance clarity and reduce artifacts.
+Avg/Avg
+: Averages the outputs to balance quality and minimize errors.
+This combination reduces bleed (unwanted elements like vocals in a drum stem) and artifacts by emphasizing the best parts of each model’s separation.
+Why Use Ensemble Mode?
+: It’s designed to improve separation quality by compensating for individual model limitations. For instance, one model might excel at isolating drum transients but struggle with bass bleed, while another handles bass better. Ensemble Mode blends these strengths for a more “complete” stem.
+This is supported by discussions on UVR’s GitHub and Reddit, where users note that Ensemble Mode “combines various processing models to give the best possible result” by leveraging the strengths of each model.
+Simplest, Most Effective Way to Extract Drum Loops with UVR
+Since your goal is to lift drum loops from full mixes, I’ll outline a straightforward approach using UVR 5 (version 5.6.0 as of the latest info) to achieve high-quality drum stems with minimal complexity. This approach prioritizes ease of use, quality, and performance, tailored to your needs as a purist seeking clean drum loops for use in a synth like Harmor or another high-quality engine.
+Step-by-Step Guide
+Install UVR 5
+:
+Download UVR 5 from its official GitHub page. It’s free, open-source, and available for Windows, macOS, and Linux.
+Ensure you have FFmpeg installed in the UVR directory for audio format support, as mentioned in the setup guide.
+For performance, UVR can use GPU (NVIDIA RTX 1060 or better recommended) or CPU. GPU is faster (e.g., 30 seconds for a 4-stem separation on an RTX 2070 Super), but CPU works fine for low-end systems.
+Select Input and Output
+:
+Open UVR 5 and choose your input audio file (supports MP3, WAV, FLAC, etc., up to 350MB). Select an output folder and format (WAV for highest quality).
+Choose Process Method and Models
+:
+Process Method
+: Select “Demucs” from the dropdown menu, as Demucs models (especially v4) are optimized for multi-stem separation, including drums, and consistently deliver “impeccable results” for drum stems.
+Main Stem Pair
+: Choose “Drums/No Drums” to isolate the drum track and a complementary “no drums” track (containing vocals, bass, etc.).
+Enable Ensemble Mode
+:
+In Ensemble Mode, select multiple Demucs models for drums. Recommended models (available in UVR’s Download Center):
+Demucs v4: htdemucs_ft
+: Fine-tuned for drums and bass, noted for excellent drum separation.
+Demucs v4: htdemucs
+: General-purpose 4-stem model (vocals, drums, bass, other), reliable for drums.
+MVSep Drums
+: Specialized for drum separation, high-quality results.
+Download these models from the Settings > Download Center tab.
+Ensemble Algorithm: Choose
+Max Spec
+for higher quality (takes longer) or
+Avg/Avg
+for a balance of quality and speed. Max Spec is recommended for cleaner drum stems.
+Adjust Settings (Keep Simple)
+:
+Segment Size
+: Controls how much audio is processed at once. Default (e.g., 32 or 64) is fine for most systems. Larger segments improve quality but increase processing time and resource use. For low-end PCs, stick to defaults.
+Overlap
+: Higher overlap (e.g., 0.75–1.0) improves quality by smoothing transitions between segments but increases processing time. Start with 0.75.
+Shifts
+: Multiple passes (e.g., 2–3 shifts) can reduce artifacts but increase processing time. For simplicity, set to 1 or 2.
+Denoise
+: Set to “None” or “Standard” to avoid over-processing drum transients, which can sound metallic.
+Process and Review
+:
+Click “Start Processing.” For a 3–4 minute song, expect 30 seconds to a few minutes with a GPU, or longer with a CPU.
+UVR will output two files: a drum stem and a “no drums” stem. Check the drum stem for clarity and minimal bleed (e.g., vocals or bass leaking into the drums).
+Use UVR’s “Sample Mode” to process a 30-second clip first to test settings before committing to the full track.
+Optional Refinement
+:
+If the drum stem has artifacts or bleed, try adding a VR Arch model (e.g., MVSep Drums) to the ensemble for better vocal/backing vocal removal.
+For complex mixes (e.g., death metal), adjust VR Arch settings like Window Size (1024) and Aggression Level (1) to fine-tune drum extraction.
+If bleed persists, use a multi-pass approach: Process the “no drums” stem again with a vocal-focused model (e.g., MDX-Net: UVR-MDX-NET Inst Main) to isolate and subtract residual vocals, then combine with the drum stem via phase inversion.
+Recommended Ensemble for Drums
+For the simplest, most effective drum separation:
+Models
+: Demucs v4: htdemucs_ft + Demucs v4: htdemucs + MVSep Drums.
+Ensemble Algorithm
+: Max Spec.
+Settings
+: Overlap = 0.75, Shifts = 2, Segment Size = Default, Denoise = None. This combination leverages Demucs’ strength in drum separation and MVSep’s specialized drum model, with Max Spec ensuring high-quality output. Users on Reddit and AudioSEX report excellent drum stem results with Demucs v4, often outperforming paid tools like iZotope RX or RipX.
+Tips for Best Results
+Source Material Matters
+: Drum separation quality depends on the mix. Clear, well-separated tracks (e.g., modern pop or electronic) yield better results than dense or muddy mixes (e.g., death metal).
+Experimentation
+: No single model or setting is universally best. Test different ensembles and tweak overlap/shifts if the initial results have artifacts.
+Post-Processing
+: If minor artifacts remain, use a DAW (e.g., FL Studio) to apply EQ or gating to clean up the drum stem. For Harmor integration, import the drum stem and use its additive synthesis to enhance transients or reshape harmonics.
+Avoid Overcomplicating
+: Stick to 2–3 models in Ensemble Mode to keep processing manageable. More models increase time without guaranteed improvements.
+Community Resources
+: Check the Audio Separation Discord or UVR’s Google Doc for model recommendations and updates.
+Why This Works for Your Goal
+Drum Focus
+: Demucs v4 and MVSep Drums are trained to isolate drums, capturing kicks, snares, and cymbals with minimal bleed, ideal for creating clean loops for Harmor or other synths.
+High-Quality Engine
+: Unlike Harmor’s “bad spectral quality” in resynthesis, UVR’s Demucs models operate at full bandwidth (no 11kHz cutoff like Spleeter), ensuring crisp, high-fidelity drum stems.
+Performance
+: The recommended settings balance quality and speed, suitable for low-end PCs, and avoid resource-heavy upscalers, aligning with your preferences.
+Addressing Your Confusion
+Your confusion likely stems from the misconception that Ensemble Mode outputs multiple stems per model. Instead, it’s a “team effort” where models collaborate to produce one optimized stem. Think of it like blending multiple chefs’ recipes to make one perfect dish, not serving each chef’s dish separately. The Max Spec algorithm, for instance, picks the best spectral components from each model to reduce artifacts, as explained in UVR guides.
+If you’re still unsure, could you clarify what specific issues you’re encountering (e.g., artifacts, bleed, or processing time)? This would help me refine the settings further. For now, the above setup should give you clean drum loops ready for use in a high-quality synth like Alchemy, Serum, or Vital, as discussed in my previous response.
+Let me know if you need help with a specific UVR setting, integrating the drum stem into Harmor, or adapting it to another synth!
+Like  x
+1
+List
+PulseWave
+,
+Aug 4, 2025
+19
+zadiac
+Producer
+Joined:
+Jun 9, 2022
+Messages:
+229
+Likes Received:
+122
+Um... your topic name is wrong. UVR stands for "Ultimate Vocal Remover", not "Recorder". Just saying...
+Agree  x
+1
+List
+zadiac
+,
+Aug 4, 2025
+20
+(You must log in or sign up to reply here.)
+Show Ignored Content
+Page 1 of 5
+1
+2
+3
+4
+5
+Next
+Loading...
+Similar Threads - (Ultimate Vocal Remover)
+Forum
+Date
+R.I.P. - Chris Bradley - November 6, 2025 - Vocals / E-Bass (Savage)
+AudioSEX Memorial
+Nov 9, 2025
+A.I. Vocals rabbit hole
+Ai for Music
+Nov 1, 2025
+HELP: how can i "train" any ai to use my voice like on vocaloid/synth v?
+Ai for Music
+Oct 30, 2025
+Vocals not sitting in mix right how to make them blend with music?
+Mixing and Mastering
+Oct 27, 2025
+Minimal Audio - Evoke — Out Now! Hypermodern Vocal Effect
+Software News
+Oct 1, 2025
+Loading...
+Your name or email address:
+Do you already have an account?
+No, create an account now.
+Yes, my password is:
+Forgot your password?
+Stay logged in
+PROFESSIONAL AUDIO LOVERS
+log in
+navigation
+Recent Posts
+Search Forums
+Recent Activity
+info
+Rules
+Contacts
+Members
+RSS
+recording studios
+Search
+Search titles only
+Posted by Member:
+Separate names with a comma.
+Newer Than:
+Search this thread only
+Search this forum only
+Display results as threads
+Useful Searches
+Recent Posts
+More...
+Sign up now!

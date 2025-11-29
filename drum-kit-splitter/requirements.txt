@@ -1,0 +1,10 @@
+demucs
+pyinstaller
+torch
+torchaudio
+numpy
+soundfile
+librosa
+scipy
+requests
+tqdm
