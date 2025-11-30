@@ -10,6 +10,9 @@ python3.11 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
 bash scripts/setup_models.sh   # downloads drumsep model
+# optional: set up MDX-only venv for Reverb_HQ (option 7)
+git clone https://github.com/seanghay/uvr-mdx-infer uvr-mdx-infer
+bash scripts/setup_mdx_venv.sh
 ```
 Prereqs: `ffmpeg` on PATH; Python 3.11; macOS MPS or CPU (CUDA optional); internet to let Demucs download checkpoints on first run.
 
@@ -24,14 +27,14 @@ You’ll be prompted to choose a recipe:
 4) Serial chain: two-stem `htdemucs_ft` vocals/backing → `htdemucs_ft` on instrumental; saves pass1 vocals + refined stems  
 5) Drums focus: `htdemucs_6s` drums/no_drums then rule-based kit split into kick/snare/toms/hihat/cymbals  
 6) Drumsep model (inagoy/49469ca8) for kick/snare/toms/cymbals; post-processed  
-7) De-reverb: for already-isolated tracks, runs FFmpeg `afftdn` front/back and saves `<name>_dereverb.wav`
+7) De-reverb: for isolated tracks, runs Reverb_HQ ONNX via uvr-mdx-infer (MDX venv) and saves `<name>_dereverb.wav` (vocals stem); post-processed
 
 Outputs go to `<output_root>/<input_basename>/...`.
 
 ## Notes
 - Demucs checkpoints download to `~/.cache/torch/hub`; we also ship `models/demucs` for repo-local use.
 - Drumsep model is fetched via `scripts/setup_models.sh` (stored in `models/drumsep/49469ca8.th`).
-- The de-reverb option is a lightweight afftdn pass; UVR Reverb-HQ/VR DeEcho integration would require a usable UVR MDX/VR inference entry (not exposed in the mac app bundle).
+- The de-reverb option uses `uvr-mdx-infer` (Reverb_HQ) from a separate venv; VR DeEcho is not wired in (mac app bundle lacks a headless VR runner).
 - To put the script on PATH: `ln -s /absolute/path/to/uvr-cli-pack/run_uvr.sh /usr/local/bin/uvr-run` (or add the repo root to your PATH).
 
 ## Models referenced

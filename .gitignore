@@ -1,5 +1,7 @@
 venv/
 context-venv/
+uvr-mdx-venv/
+uvr-mdx-infer/
 __pycache__/
 *.pyc
 .DS_Store

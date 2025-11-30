@@ -7,6 +7,10 @@ VENV="${ROOT}/venv"
 PYTHON="${VENV}/bin/python"
 REPO_MODELS="${ROOT}/models/demucs"
 DRUM_SPLITTER="${ROOT}/drum-kit-splitter/drum_splitter_engine.py"
+MDX_VENV="${ROOT}/uvr-mdx-venv"
+MDX_PYTHON="${MDX_VENV}/bin/python"
+MDX_INFER="${ROOT}/uvr-mdx-infer/separate.py"
+MDX_REVERB_HQ="/Applications/Ultimate Vocal Remover.app/Contents/Resources/models/MDX_Net_Models/Reverb_HQ_By_FoxJoy.onnx"
 
 postprocess_stems() {
   local stem_dir="$1"
@@ -83,7 +87,7 @@ options=(
   "Serial chain: vocals (mdx_extra_q) -> instrumental refine (htdemucs_ft)"
   "Drums focus: drums stem only (htdemucs_6s, saves drums.wav)"
   "Drumsep (kick/snare/toms/cymbals) using inagoy/drumsep model"
-  "De-reverb: treat isolated track with FFmpeg afftdn (light back/front pass)"
+  "De-reverb: MDX Reverb_HQ (uvr-mdx-venv) on isolated track"
 )
 
 declare -a STEM_ARGS=()
@@ -253,12 +257,29 @@ elif [[ "$MODEL" == "drumsep" ]]; then
   postprocess_stems "$stem_dir"
   echo "Done. Drumsep stems (kick/snare/toms/cymbals) in $stem_dir"
 elif [[ "$MODEL" == "dereverb" ]]; then
-  # Expect isolated input (vocals or single instrument). Apply a double-pass afftdn.
-  out_file="$OUT_DIR/${BASE_NAME}_dereverb.wav"
-  echo "Device: $DEVICE (not used)"
-  echo "De-reverbing isolated track with FFmpeg afftdn..."
-  run_with_spinner ffmpeg_dereverb "$INPUT" "$out_file"
-  echo "Done. De-reverbed file at $out_file"
+  if [[ ! -x "$MDX_PYTHON" || ! -f "$MDX_INFER" ]]; then
+    echo "MDX infer env not found. Expected $MDX_PYTHON and $MDX_INFER"
+    exit 1
+  fi
+  if [[ ! -f "$MDX_REVERB_HQ" ]]; then
+    echo "Reverb HQ model not found at $MDX_REVERB_HQ"
+    exit 1
+  fi
+  tmpdir="$(mktemp -d)"
+  echo "Running MDX Reverb HQ on isolated track..."
+  run_with_spinner "$MDX_PYTHON" "$MDX_INFER" \
+    --model_path "$MDX_REVERB_HQ" \
+    --output "$tmpdir" \
+    "$INPUT"
+  voc_out="$tmpdir/${BASE_NAME}_vocals.wav"
+  if [[ ! -f "$voc_out" ]]; then
+    echo "MDX output not found at $voc_out"
+    exit 1
+  fi
+  dest="$OUT_DIR/${BASE_NAME}_dereverb.wav"
+  cp "$voc_out" "$dest"
+  postprocess_stems "$(dirname "$dest")"
+  echo "Done. De-reverbed file at $dest"
 else
   CMD=(
     "$PYTHON" -m demucs.separate
