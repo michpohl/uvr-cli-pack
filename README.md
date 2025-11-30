@@ -2,7 +2,14 @@
 
 Self-contained scripts to run Demucs-based stem splits, drum kit splits, and extras (drumsep model, de-reverb pass). Tested on macOS with Python 3.11, MPS/CPU.
 
-## Quick start
+## Quick start (one command)
+```bash
+git clone <this-repo-url> uvr-cli-pack
+cd uvr-cli-pack
+bash scripts/setup_all.sh
+```
+
+## Manual setup (if you prefer)
 ```bash
 git clone <this-repo-url> uvr-cli-pack
 cd uvr-cli-pack
