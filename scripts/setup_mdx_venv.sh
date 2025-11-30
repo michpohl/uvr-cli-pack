@@ -6,11 +6,11 @@ MDX_VENV="${ROOT}/uvr-mdx-venv"
 MDX_INFER="${ROOT}/uvr-mdx-infer"
 
 if [[ ! -d "$MDX_INFER" ]]; then
-  echo "uvr-mdx-infer repo not found at $MDX_INFER. Clone it first:"
-  echo "  git clone https://github.com/seanghay/uvr-mdx-infer $MDX_INFER"
-  exit 1
+  echo "Cloning uvr-mdx-infer..."
+  git clone --depth 1 https://github.com/seanghay/uvr-mdx-infer "$MDX_INFER"
 fi
 
+echo "Creating MDX venv at $MDX_VENV ..."
 python3.11 -m venv "$MDX_VENV"
 source "$MDX_VENV/bin/activate"
 pip install --upgrade pip
