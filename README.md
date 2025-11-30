@@ -6,7 +6,7 @@ Self-contained scripts to run Demucs-based stem splits, drum kit splits, and ext
 ```bash
 git clone <this-repo-url> uvr-cli-pack
 cd uvr-cli-pack
-bash scripts/setup_all.sh
+bash scripts/setup.sh
 ```
 
 ## Manual setup (if you prefer)
