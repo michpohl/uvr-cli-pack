@@ -263,6 +263,7 @@ elif [[ "$MODEL" == "dereverb" ]]; then
   fi
   if [[ ! -f "$MDX_REVERB_HQ" ]]; then
     echo "Reverb HQ model not found at $MDX_REVERB_HQ"
+    echo "Install Ultimate Vocal Remover.app or place Reverb_HQ_By_FoxJoy.onnx there."
     exit 1
   fi
   tmpdir="$(mktemp -d)"
