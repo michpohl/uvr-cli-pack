@@ -27,7 +27,7 @@ Source: https://audiosex.pro/threads/uvr-ultimate-vocal-remover-the-question-the
 - Add a “vocals-only handoff” flag when running serial chains to skip unnecessary instrumental renders between passes.
 
 ## Current local setup (Nov 2025)
-- Pack root: `uvr-cli-pack` with venv + Demucs models + scripts.
+- Pack root: `uvr-cli-pack` with main venv + Demucs models + scripts; separate MDX venv for Reverb HQ via `uvr-mdx-infer`.
 - Runner `run_uvr.sh` options:
   1) mdx_extra_q two-stem (vocals/backing).
   2) htdemucs_ft four-stem (vocals/drums/bass/other) with DC removal + peak-normalize on outputs.
@@ -35,13 +35,14 @@ Source: https://audiosex.pro/threads/uvr-ultimate-vocal-remover-the-question-the
   4) Serial chain: htdemucs_ft two-stem vocals/backing → htdemucs_ft on instrumental; saves pass1 vocals and refined stems.
   5) Drums focus: htdemucs_6s two-stem drums/no_drums, then rule-based `drum_splitter_engine.py` to split drums into kick/snare/toms/hihat/cymbals.
   6) Drumsep model (inagoy/drumsep, model id 49469ca8) for kick/snare/toms/cymbals; outputs normalized.
+  7) De-reverb: runs Reverb_HQ_By_FoxJoy.onnx via `uvr-mdx-infer` in the MDX venv on isolated tracks; requires UVR app model; post-processed.
 - Models on disk:
   - Demucs weights in `models/demucs` (htdemucs_ft/6s + checkpoints).
   - Drumsep model in `models/drumsep/49469ca8.th`.
-  - UVR app models still present in `/Applications/Ultimate Vocal Remover.app/...` (MDX/VR), but CLI here uses Demucs paths.
-- Post-processing: DC removal + peak-normalize to -1 dBFS applied to Demucs (options 2/3/6) outputs; drum kit splitter adds frequency-mask kit pieces after drums isolation.
+  - UVR app model Reverb_HQ_By_FoxJoy.onnx at `/Applications/Ultimate Vocal Remover.app/...` used by option 7; VR DeEcho not wired (no headless runner).
+- Post-processing: DC removal + peak-normalize to -1 dBFS applied to Demucs (options 2/3/6) and drumsep outputs; drum kit splitter adds frequency-mask kit pieces after drums isolation.
 
 ## Known limitations / next steps
-- No native MDX/VR CLI in this pack; Demucs-based flows are active. Could add mdx/VR runners pointing at UVR app models for the serial chain presets.
+- VR DeEcho not wired (app bundle lacks a headless VR runner). Option 7 only runs Reverb_HQ MDX.
 - Drum kit per-piece using drumsep is a single model; quality TBD vs rule-based splitter. Could expose a switch to choose between drumsep and rule-based kit split.
 - Serial chain currently Demucs-only; to mirror forum workflow (MDX→VR→MDX), add MDX/VR CLI entry and implement chained passes with optional per-pass saves.
